@@ -19,10 +19,22 @@ module.exports = {
       }
     },
     {
+      // Pinokio reuses an existing env as-is, so an env left on its bundled
+      // Python 3.10 would fail every install. Retire anything that is not
+      // Python 3.12; the next step then recreates it (see venv_python).
+      method: "shell.run",
+      params: {
+        message: [
+          "node scripts/retire-old-env.js"
+        ]
+      }
+    },
+    {
       method: "shell.run",
       params: {
         path: "app/backend",
         venv: "env",
+        venv_python: "3.12",
         message: [
           "uv pip install --upgrade pip",
           "uv pip install -r requirements.txt",
@@ -37,6 +49,7 @@ module.exports = {
       params: {
         path: "app/backend",
         venv: "env",
+        venv_python: "3.12",
         message: [
           "uv pip install --prerelease=allow -r requirements-mlx.txt",
           "uv pip install hume-tada --no-deps",
@@ -49,6 +62,7 @@ module.exports = {
       params: {
         path: "app/backend",
         venv: "env",
+        venv_python: "3.12",
         message: [
           "uv pip install git+https://github.com/QwenLM/Qwen3-TTS.git"
         ]
@@ -60,6 +74,7 @@ module.exports = {
       params: {
         path: "app/backend",
         venv: "env",
+        venv_python: "3.12",
         message: "uv pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128 --force-reinstall --no-deps"
       }
     }

@@ -6,6 +6,7 @@ module.exports = {
       params: {
         path: "app",
         venv: "backend/env",
+        venv_python: "3.12",
         message: [
           "python -m uvicorn backend.main:app --port 17493"
         ],

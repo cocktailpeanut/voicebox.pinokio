@@ -18,7 +18,7 @@ Click **Install** to:
 
 1. Clone `https://github.com/jamiepine/voicebox` into `app`
 2. Run `bun install`
-3. Create `app/backend/env` and install Python dependencies
+3. Create `app/backend/env` on Python 3.12 and install Python dependencies
 4. Install Qwen3-TTS
 
 ### Start
@@ -75,4 +75,4 @@ curl -X POST http://127.0.0.1:17493/generate \
 ## Notes
 
 - First run may download Qwen3-TTS/Whisper models from HuggingFace on first generation.
-- Requires Bun and a compatible Python toolchain (3.11+).
+- Requires Bun and Python 3.12 (upstream pins `>=3.12,<3.13`; the launcher sets `venv_python: "3.12"` so Pinokio's bundled Python 3.10 is not used, and an old 3.10 env is retired automatically on Install/Update).
