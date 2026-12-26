@@ -1,4 +1,7 @@
 module.exports = {
+  requires: {
+    bundle: "ai"
+  },
   run: [
     {
       when: "{{!exists('app')}}",
@@ -23,11 +26,11 @@ module.exports = {
       params: {
         path: "app/backend",
         venv: "env",
+        venv_python: "3.12",
         message: [
           "uv pip install --upgrade pip",
           "uv pip install -r requirements.txt",
-          "uv pip install hume-tada --no-deps",
-          "uv pip install chatterbox-tts --no-deps"
+          "uv pip install --no-deps -r requirements-nodeps.txt"
         ]
       }
     },
@@ -37,10 +40,10 @@ module.exports = {
       params: {
         path: "app/backend",
         venv: "env",
+        venv_python: "3.12",
         message: [
-          "uv pip install --prerelease=allow -r requirements-mlx.txt",
-          "uv pip install hume-tada --no-deps",
-          "uv pip install chatterbox-tts --no-deps"
+          "uv pip install -r requirements-mlx.txt",
+          "uv pip install --no-deps mlx-lm==0.31.1 mlx-audio==0.4.1 parakeet-mlx==0.8.1"
         ]
       }
     },
@@ -49,18 +52,30 @@ module.exports = {
       params: {
         path: "app/backend",
         venv: "env",
+        venv_python: "3.12",
         message: [
           "uv pip install git+https://github.com/QwenLM/Qwen3-TTS.git"
         ]
       }
     },
     {
-      when: "{{gpu === 'nvidia' && platform === 'win32' && kernel.gpu_model && / 50.+/.test(kernel.gpu_model) }}",
+      when: "{{gpu === 'nvidia' && (platform === 'win32' || platform === 'linux')}}",
       method: "shell.run",
       params: {
         path: "app/backend",
         venv: "env",
-        message: "uv pip install torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128 --force-reinstall --no-deps"
+        venv_python: "3.12",
+        message: "uv pip install \"torch>=2.10.0\" \"torchvision>=0.25.0\" \"torchaudio>=2.10.0\" --index-url https://download.pytorch.org/whl/cu128 --reinstall-package torch --reinstall-package torchvision --reinstall-package torchaudio"
+      }
+    },
+    {
+      when: "{{gpu === 'amd' && platform === 'linux'}}",
+      method: "shell.run",
+      params: {
+        path: "app/backend",
+        venv: "env",
+        venv_python: "3.12",
+        message: "uv pip install \"torch>=2.10.0\" \"torchvision>=0.25.0\" \"torchaudio>=2.10.0\" --index-url https://download.pytorch.org/whl/rocm7.2 --reinstall-package torch --reinstall-package torchvision --reinstall-package torchaudio"
       }
     }
   ]

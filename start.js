@@ -7,10 +7,10 @@ module.exports = {
         path: "app",
         venv: "backend/env",
         message: [
-          "python -m uvicorn backend.main:app --port 17493"
+          "python -m uvicorn backend.main:app --host 127.0.0.1 --port 17493"
         ],
         on: [{
-          event: "/(http:\\/\\/\\S+)/",
+          event: "/(http:\\/\\/[0-9.:]+)/",
           done: true
         }]
       }
@@ -30,10 +30,10 @@ module.exports = {
           VITE_SERVER_URL: "{{local.apiUrl}}"
         },
         message: [
-          "cd web && npm exec vite"
+          "cd web && npm exec -- vite --host 127.0.0.1"
         ],
         on: [{
-          event: "/(http:\\/\\/\\S+)/",
+          event: "/(http:\\/\\/[0-9.:]+)/",
           done: true
         }]
       }
