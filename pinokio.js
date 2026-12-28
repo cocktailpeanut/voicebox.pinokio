@@ -3,7 +3,9 @@ module.exports = {
   title: "Voicebox",
   description: "Open-source voice cloning and text-to-speech studio.",
   menu: async (kernel, info) => {
-    const installed = info.exists("app") && info.exists("app/backend/env")
+    // The env folder exists even when the install fails, so check for an installed package
+    const installed = info.exists("app/backend/env/Lib/site-packages/uvicorn") ||
+      info.exists("app/backend/env/lib/python3.12/site-packages/uvicorn")
     const running = {
       install: info.running("install.js"),
       start: info.running("start.js"),
